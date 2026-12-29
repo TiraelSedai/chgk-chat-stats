@@ -1,0 +1,34 @@
+{
+  "messages": [
+    {
+      "id": 1,
+      "type": "message",
+      "date": "2026-01-10T12:00:00",
+      "from": "Asker",
+      "from_id": "user1",
+      "text_entities": [{"type": "hashtag", "text": "#Вопрос"}]
+    },
+    {
+      "id": 2,
+      "type": "message",
+      "date": "2026-01-10T12:05:00",
+      "from": "Passer",
+      "from_id": "user2",
+      "text_entities": [{"type": "plain", "text": "a useful hint"}],
+      "reactions": [
+        {"emoji": "🤝", "recent": [{"from_id": "user3", "date": "2026-01-10T12:11:00"}]}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "message",
+      "date": "2026-01-10T12:10:00",
+      "from": "Answerer",
+      "from_id": "user3",
+      "text_entities": [{"type": "plain", "text": "the answer"}],
+      "reactions": [
+        {"emoji": "👍", "recent": [{"from_id": "user1", "date": "2026-01-10T12:15:00"}]}
+      ]
+    }
+  ]
+}

@@ -174,18 +174,24 @@ func main() {
 						delete(active, author)
 					}
 				}
-			} else if r.Emoji == "🤝" {
-				for _, rr := range r.Recent {
-					pTime, err := time.Parse("2006-01-02T15:04:05", rr.Date)
-					if err != nil {
-						continue
-					}
-					reactor := rr.FromID
-					for _, w := range passWindows {
-						if w.AnswererID == reactor && pTime.After(w.Start) && pTime.Before(w.End) {
-							getStats(pTime.Format("2006-01")).PassesGiven[m.FromID]++
-							break
-						}
+			}
+		}
+	}
+	// Passes usually precede the answer, so they need the pass windows of all questions.
+	for _, m := range chat.Messages {
+		for _, r := range m.Reactions {
+			if r.Emoji != "🤝" {
+				continue
+			}
+			for _, rr := range r.Recent {
+				pTime, err := time.Parse("2006-01-02T15:04:05", rr.Date)
+				if err != nil {
+					continue
+				}
+				for _, w := range passWindows {
+					if w.AnswererID == rr.FromID && pTime.After(w.Start) && pTime.Before(w.End) {
+						getStats(pTime.Format("2006-01")).PassesGiven[m.FromID]++
+						break
 					}
 				}
 			}
